@@ -21,8 +21,8 @@ steps:
         using FluxBench
         FluxBench.submit(true)'
     agents:
-      queue: "benchmark"
-      cuda: "*"
+      queue: "cuda"
+      benchmark: "*"
     if: build.message !~ /\[skip benchmarks\]/ &&
         build.branch =~ /^master$$/
 
@@ -57,8 +57,8 @@ steps:
           rethrow(e)
         end'
     agents:
-      queue: "benchmark"
-      cuda: "*"
+      queue: "cuda"
+      benchmark: "*"
       cap: "sm_75"
     if: build.message !~ /\[skip benchmarks\]/ &&
         build.branch !~ /^master$$/
